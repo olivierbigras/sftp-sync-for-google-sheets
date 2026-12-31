@@ -6,8 +6,13 @@
 .gitignore
 .distignore
 
-# Internal docs (keep readme.txt)
+# Internal docs (keep readme.txt). All Markdown cases, including vendor/.
 *.md
+*.MD
+*.Md
+*.mD
+*.markdown
+*.MARKDOWN
 
 # Dev tooling and scripts
 tests/

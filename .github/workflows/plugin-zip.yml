@@ -1,0 +1,51 @@
+name: Plugin ZIP
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  plugin-zip:
+    name: distribution zip
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          tools: composer
+          coverage: none
+
+      - name: Build distribution ZIP
+        run: bash tools/build-zip.sh
+
+      - name: List package
+        run: unzip -Z1 dist/sftp-sync-for-google-sheets.zip
+
+      - name: Reject Markdown in the ZIP
+        run: |
+          set -euo pipefail
+          ZIP="$GITHUB_WORKSPACE/dist/sftp-sync-for-google-sheets.zip"
+          if [[ ! -f "$ZIP" ]]; then
+            echo "::error::ZIP introuvable: $ZIP"
+            exit 1
+          fi
+          fail=0
+          while IFS= read -r name; do
+            lower="$(printf '%s' "$name" | tr '[:upper:]' '[:lower:]')"
+            case "$lower" in
+              *.md|*.markdown)
+                echo "::error file=${name}::Fichier Markdown interdit dans le ZIP: ${name}"
+                fail=1
+                ;;
+            esac
+          done < <(unzip -Z1 "$ZIP")
+          if [[ "$fail" -ne 0 ]]; then
+            exit 1
+          fi
+          echo "ZIP OK: aucun fichier .md ou .markdown"
