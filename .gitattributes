@@ -29,3 +29,8 @@ phpstan.neon.dist export-ignore
 Makefile export-ignore
 *.sh export-ignore
 *.md export-ignore
+*.MD export-ignore
+*.Md export-ignore
+*.mD export-ignore
+*.markdown export-ignore
+*.MARKDOWN export-ignore
