@@ -7,13 +7,12 @@
 .distignore
 
 # Internal docs (keep readme.txt). All Markdown cases, including vendor/.
-# TEMP canary: leave Markdown in the package so CI can reject test.MD
-# *.md
-# *.MD
-# *.Md
-# *.mD
-# *.markdown
-# *.MARKDOWN
+*.md
+*.MD
+*.Md
+*.mD
+*.markdown
+*.MARKDOWN
 
 # Dev tooling and scripts
 tests/

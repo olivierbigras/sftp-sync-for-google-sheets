@@ -66,8 +66,9 @@ cp "${ROOT}/composer.lock" "${PLUGIN_DIR}/composer.lock"
 	find vendor -name ".github" -type d -prune -exec rm -rf {} +
 )
 
-# TEMP canary: skip Markdown stripping so test.MD enters the ZIP.
-# find "${PLUGIN_DIR}" -type f \( -iname '*.md' -o -iname '*.markdown' \) -delete
+# Composer packages ship README.md / SECURITY.md / BACKERS.md. Strip every
+# Markdown file from the staged tree, including vendor/, regardless of case.
+find "${PLUGIN_DIR}" -type f \( -iname '*.md' -o -iname '*.markdown' \) -delete
 
 if [[ ! -f "${PLUGIN_DIR}/vendor/autoload.php" ]]; then
 	echo "vendor/autoload.php missing after composer install" >&2
